@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* ================== VARIABLES ================== */
+:root {
+  --color-bg: #f5f7fa;
+  --color-card: #ffffff;
+  --color-text: #222;
+  --color-text-light: #555;
+  --color-primary: #7380ec;
+  --color-primary-hover: #858fe6;
+  --color-border: #d9d9d9;
+}
+
+/* ===== MODO OSCURO ===== */
+body.dark-theme-variables {
+  --color-bg: #181a1e;
+  --color-card: #202528;
+  --color-text: #f5f5f5;
+  --color-text-light: #bbbbbb;
+  --color-border: #2d2f36;
+  --color-primary: #7380ec;
+  --color-primary-hover: #8a96ff;
+}
+
+/* ================== ESTILOS GENERALES ================== */
+
+body {
+  width: 100vw;
+  height: 100vh;
+  font-family: poppins, sans-serif;
+  background-color: var(--color-bg);
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+p {
+  text-align: center;
+  margin-top: -10px;
+  color: var(--color-text-light);
+}
+
+a {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  margin: 1rem auto 2rem auto;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+a:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* ================== FORMULARIO ================== */
+form {
+  max-width: 650px;
+  margin: 10px auto;
+  background: var(--color-card);
+  padding: 35px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--color-border);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeSlide 0.6s ease forwards;
+}
+
+@keyframes fadeSlide {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  font-size: 15px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--color-primary);
+  background: var(--color-card);
+  outline: none;
+}
+
+/* ================== BOTÓN GUARDAR ================== */
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 768px) {
+  form {
+    padding: 25px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+}
+
+/* ====================== TOGGLER MODO OSCURO ====================== */
+.theme-toggler {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

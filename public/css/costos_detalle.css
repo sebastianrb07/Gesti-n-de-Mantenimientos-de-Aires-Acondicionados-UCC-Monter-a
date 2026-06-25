@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #7380ec;
+  --color-white: #ffffff;
+  --color-dark: #111827;
+  --color-background: #f7f8fc;
+  --color-table-bg: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.05);
+  --color-text: #111827;
+  --color-row-hover: #f3f4f6;
+}
+
+.dark-theme-variables {
+  --color-background: #181a1e;
+  --color-white: #202528;
+  --color-dark: #edeffd;
+  --color-table-bg: #2a2f34;
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-text: #f5f5f5;
+  --color-row-hover: #32363a;
+}
+
+body {
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--color-dark);
+}
+
+/* =====================BOTÓN VOLVER===================== */
+a[href="/reportes/costos"] {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+  margin-bottom: 1.5rem;
+}
+
+a[href="/reportes/costos"]:hover {
+  background: #5a6dfc;
+}
+
+/* =====================TABLA===================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--color-table-bg);
+  box-shadow: 0 2px 8px var(--color-border);
+}
+
+thead {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+thead th {
+  padding: 12px;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+
+}
+
+tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+}
+
+tbody tr:hover {
+  background: var(--color-row-hover);
+}
+
+/* Celda vacía */
+td[colspan] {
+  text-align: center;
+  font-style: italic;
+  color: #6b7280;
+  padding: 1rem;
+}
+
+/* =====================RESPONSIVE===================== */
+@media (max-width: 768px) {
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 10px;
+    background: var(--color-table-bg);
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 6px;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-dark);
+  }
+}
+
+/* =====================BOTÓN MODO OSCURO===================== */
+.theme-toggler {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.4rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  transition: 0.3s ease;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

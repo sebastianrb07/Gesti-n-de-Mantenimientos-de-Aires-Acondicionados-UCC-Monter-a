@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fuentes e íconos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+    rel="stylesheet"
+  />
+
+  <!-- Estilos base -->
+  <link rel="stylesheet" href="/resources/css/dashboard.css" />
+  <link rel="stylesheet" href="/resources/css/mantenimientos.css" />
+  <link rel="stylesheet" href="/resources/css/reportes.css" />
+
+
+  
+</head>
+
+<body>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+  <div class="container">
+    <!-- ===== SIDEBAR ===== -->
+    <aside>
+      <div class="sidebar">
+        <a href="/dashboard">
+          <span class="material-symbols-sharp">grid_view</span>
+          <h3>Dashboard</h3>
+        </a>
+
+       <a href="/pisos">
+            <span class="material-symbols-sharp"> stairs </span>
+            <h3>Pisos</h3>
+          </a>
+
+          <a href="/equipos">
+            <span class="material-symbols-sharp"> climate_mini_split </span>
+            <h3>Equipos</h3>
+          </a>
+
+        <a href="/tecnicos">
+          <span class="material-symbols-sharp">engineering</span>
+          <h3>Técnicos</h3>
+        </a>
+
+        <a href="/mantenimientos">
+          <span class="material-symbols-sharp">build</span>
+          <h3>Mantenimientos</h3>
+        </a>
+
+        <a href="/reportes" class="active">
+          <span class="material-symbols-sharp">report</span>
+          <h3>Reportes</h3>
+        </a>
+
+        <a href="/logout">
+          <span class="material-symbols-sharp">logout</span>
+          <h3>Logout</h3>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <main>
+      <div class="header">
+        <div>
+          <h1><%= title %></h1>
+        </div>
+      </div>
+
+      <!-- ===== FILTROS ===== -->
+      <section class="filtros-container">
+        <form method="GET" action="/reportes" class="filtros">
+          <h3>Filtros de búsqueda</h3>
+
+          <label for="tipo">Tipo de mantenimiento:</label>
+          <select name="tipo" id="tipo">
+            <option value="">Todos</option>
+            <option value="Preventivo" <%= filtros.tipo === 'Preventivo' ? 'selected' : '' %>>Preventivo</option>
+            <option value="Correctivo" <%= filtros.tipo === 'Correctivo' ? 'selected' : '' %>>Correctivo</option>
+          </select>
+
+          <label for="tecnico">Técnico:</label>
+          <select name="tecnico" id="tecnico">
+            <option value="">Todos</option>
+            <% tecnicos.forEach(t => { %>
+              <option value="<%= t.id %>" <%= filtros.tecnico == t.id ? 'selected' : '' %>><%= t.nombre %></option>
+            <% }) %>
+          </select>
+
+          <label for="estado">Estado:</label>
+          <select name="estado" id="estado">
+            <option value="">Todos</option>
+            <option value="0" <%= filtros.estado == '0' ? 'selected' : '' %>>Pendiente</option>
+            <option value="1" <%= filtros.estado == '1' ? 'selected' : '' %>>Realizado</option>
+          </select>
+
+          <label for="desde">Desde:</label>
+          <input type="date" name="desde" id="desde" value="<%= filtros.desde || '' %>" />
+
+          <label for="hasta">Hasta:</label>
+          <input type="date" name="hasta" id="hasta" value="<%= filtros.hasta || '' %>" />
+
+          <button type="submit">Filtrar</button>
+          <a href="/reportes"><button type="button">Limpiar</button></a>
+        </form>
+      </section>
+
+      <!-- ===== TABLA DE RESULTADOS ===== -->
+      <section class="tabla-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Tipo</th>
+              <th>Equipo</th>
+              <th>Ubicación</th>
+              <th>Técnico</th>
+              <th>Fecha Programada</th>
+              <th>Fecha Realizada</th>
+              <th>Costo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (mantenimientos.length > 0) { %>
+              <% mantenimientos.forEach(m => { %>
+                <tr>
+                  <td><%= m.id_mantenimiento %></td>
+                  <td><%= m.tipo %></td>
+                  <td><%= m.equipo_codigo %> - <%= m.equipo_marca %></td>
+                  <td><%= m.equipo_ubicacion %></td>
+                  <td><%= m.tecnico_nombre %></td>
+                  <td><%= m.fecha_programada ? m.fecha_programada.toISOString().slice(0,10) : '-' %></td>
+                  <td><%= m.fecha_realizada ? m.fecha_realizada.toISOString().slice(0,16).replace('T', ' ') : '-' %></td>
+                  <td>$<%= Number(m.costo).toLocaleString('es-CO') %></td>
+                  <td><%= m.estado ? 'Realizado' : 'Pendiente' %></td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr>
+                <td colspan="9">No se encontraron resultados con los filtros seleccionados.</td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+
+        <!-- ===== BOTONES DE EXPORTACIÓN ===== -->
+          <div class="botones-acciones">
+          <a href="/reportes/exportar_excel" class="btn-exportar btn-excel">Exportar como Excel</a>
+          <a href="/reportes/exportar_pdf" class="btn-exportar btn-pdf">Exportar como PDF</a>
+          <a href="/reportes/costos" class="btn-exportar btn-ver-costos">Ver costos</a>
+        </div>
+      </section>
+    </main>
+  </div>
+    <script src="/resources/js/script.js"></script>
+</body>
+</html>

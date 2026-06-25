@@ -1,0 +1,333 @@
+:root {
+  --color-primary: #7380ec;
+  --color-white: #ffffff;
+  --color-dark: #111827;
+  --color-background: #f7f8fc;
+  --color-aside: #f0f3ff;
+  --color-table-bg: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.05);
+  --color-text: #111827;
+  --color-link: #3b82f6;
+  --color-link-hover: #1d4ed8;
+  --color-btn-green: #10b981;
+  --color-btn-green-hover: #059669;
+  --color-btn-blue: #7380ec;
+  --color-btn-blue-hover: #5a6dfc;
+  --color-row-hover: #f3f4f6;
+    --color-light: rgba(132, 139, 200, 0.18);
+
+}
+
+.dark-theme-variables {
+  --color-background: #181a1e;
+  --color-aside: #202528;
+  --color-table-bg: #2a2f34;
+  --color-white: #202528;
+  --color-dark: #edeffd;
+  --color-text: #f5f5f5;
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-link: #8ba1ff;
+  --color-link-hover: #a9bbff;
+  --color-btn-blue: #5a6dfc;
+  --color-btn-blue-hover: #7380ec;
+  --color-btn-green: #34d399;
+  --color-btn-green-hover: #10b981;
+  --color-row-hover: #32363a;
+}
+
+/* ===== BASE ===== */
+body {
+  width: 100vw;
+  height: 100vh;
+  font-family: poppins, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.container {
+  display: flex;
+  width: 100%;
+}
+
+/* ============ ASIDE===========*/
+aside {
+  width: 240px;
+  background: var(--color-white);
+  height: 100vh;
+  padding-top: 1.4rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 2px 0 8px var(--color-border);
+}
+
+aside .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 1rem;
+}
+
+aside .close {
+  display: none;
+}
+
+aside .sidebar {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  position: relative;
+}
+
+/* Ítems del menú igual que el dashboard */
+aside .sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 3.5rem;
+  padding-left: 2rem;
+  color: var(--color-info-dark);
+  text-decoration: none;
+  position: relative;
+  transition: all 300ms ease;
+}
+
+/* Ícono */
+aside .sidebar a span {
+  font-size: 1.6rem;
+}
+
+/* Último item abajo */
+aside .sidebar a:last-child {
+  position: absolute;
+  bottom: 2rem;
+  width: 100%;
+}
+
+/* Activo como dashboard */
+aside .sidebar a.active {
+  background: var(--color-light);
+  color: var(--color-primary);
+  margin-left: 0;
+}
+
+/* Barra morada en el activo */
+aside .sidebar a.active::before {
+  content: "";
+  width: 6px;
+  height: 100%;
+  background: var(--color-primary);
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Hover igual al dashboard */
+aside .sidebar a:hover {
+  color: var(--color-primary);
+  margin-left: 0.5rem;
+}
+
+
+main {
+  margin-left: 240px;
+  padding: 2rem;
+  width: calc(100% - 240px);
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: var(--color-dark);
+  margin-bottom: 0.3rem;
+}
+
+p {
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-link);
+  transition: 0.3s;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+a[href="/dashboard"] {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--color-dark);
+}
+
+a[href="/mantenimientos/crear"] {
+  display: inline-block;
+  background-color: var(--color-btn-blue);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  transition: 0.3s;
+}
+
+a[href="/mantenimientos/crear"]:hover {
+  background-color: var(--color-btn-blue-hover);
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 2rem;
+  color: var(--color-dark);
+  border-left: none;
+  padding-left: 10px;
+}
+
+/* ===== TABLAS ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background-color: var(--color-table-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--color-border);
+}
+
+thead {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+thead th {
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 0.95rem;
+  
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--color-row-hover);
+}
+
+tbody td {
+  padding: 12px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+td a {
+  display: inline-block;
+  margin-right: 10px;
+  font-weight: 500;
+}
+
+/* Botón “Marcar como Realizado” */
+td a:last-child {
+  background-color: var(--color-btn-green);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+
+td a:last-child:hover {
+  background-color: var(--color-btn-green-hover);
+}
+
+/* Botón “Editar” */
+td a:first-child {
+  background-color: var(--color-btn-blue);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  transition: 0.3s;
+}
+
+td a:first-child:hover {
+  background-color: var(--color-btn-blue-hover);
+}
+
+/* ===== CELDAS VACÍAS ===== */
+td[colspan] {
+  text-align: center;
+  font-style: italic;
+  color: #6b7280;
+  padding: 1rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 10px;
+    background: var(--color-table-bg);
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 6px;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-dark);
+  }
+}
+
+/* ====================== TOGGLER MODO OSCURO ====================== */
+.theme-toggler {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

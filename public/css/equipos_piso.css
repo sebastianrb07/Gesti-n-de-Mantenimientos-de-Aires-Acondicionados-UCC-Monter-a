@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===================== VARIABLES ===================== */
+:root {
+  --color-primary: #7380ec;
+  --color-background: #f7f8fc;
+  --color-card: #ffffff;
+  --color-text: #111;
+  --color-text-secondary: #333;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-hover: #eef1ff;
+  --color-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* ===== MODO OSCURO ===== */
+body.dark-theme-variables {
+  --color-background: #181a1e;
+  --color-card: #202528;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #cfcfcf;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-hover: #2a2f36;
+  --color-shadow: rgba(255, 255, 255, 0.05);
+}
+
+/* ===================== ESTILOS DE LA VISTA ===================== */
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: "Roboto", sans-serif;
+  padding: 2rem;
+}
+
+/* Títulos */
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-top: 1rem;
+  border-left: none;
+  padding-left: 10px;
+}
+
+/* Enlace para volver */
+a[href="/pisos"] {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+  margin-bottom: 1.5rem;
+}
+
+a[href="/pisos"]:hover {
+  background-color: #5a6dfc;
+}
+
+/* ===================== TABLA ===================== */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--color-shadow);
+  margin-top: 1rem;
+}
+
+thead {
+  background: var(--color-primary);
+}
+
+th {
+  color: white;
+  padding: 14px;
+  font-size: 0.95rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+td {
+  padding: 14px;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Hover filas */
+tbody tr:hover td {
+  background: var(--color-hover);
+}
+
+/* Texto de "sin equipos" */
+p {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  margin-top: 1rem;
+}
+
+/* ====================== TOGGLER MODO OSCURO ====================== */
+.theme-toggler {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

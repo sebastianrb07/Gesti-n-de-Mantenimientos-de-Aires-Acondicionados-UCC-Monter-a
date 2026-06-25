@@ -1,0 +1,24 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (claves, tokens, etc.)
+
+# Logs
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Archivos de compilación o temporales
+dist/
+build/
+coverage/
+.tmp/
+
+# Archivos de sistema y editor
+.DS_Store
+.vscode/
+.idea/
+
+
+# Archivos del sistema operativo
+Thumbs.db

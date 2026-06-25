@@ -1,0 +1,306 @@
+/* ======= VARIABLES GLOBALES ======= */
+:root {
+  --color-primary: #7380ec;
+  --color-background: #f7f8fc;
+  --color-card: #ffffff;
+  --color-sidebar: #f0f3ff;
+  --color-text: #111;
+  --color-text-secondary: #333;
+  --color-border: rgba(0, 0, 0, 0.05);
+  --color-hover: #e0e7ff;
+  --color-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* ======= MODO OSCURO ======= */
+body.dark-theme-variables {
+  --color-background: #181a1e;
+  --color-card: #202528;
+  --color-sidebar: #202528;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #d1d5db;
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-hover: #2b2f36;
+  --color-shadow: rgba(255, 255, 255, 0.05);
+}
+
+/* ======= ESTRUCTURA GENERAL ======= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+body {
+  width: 100vw;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  margin: 0;
+  display: flex;
+}
+
+.container {
+  display: flex;
+  width: 100%;
+}
+
+/* ======= SIDEBAR ======= */
+aside {
+  width: 240px;
+  background: var(--color-white);
+  height: 100vh;
+  padding-top: 1.4rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 2px 0 8px var(--color-border);
+}
+
+aside .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 1rem;
+}
+
+aside .close {
+  display: none;
+}
+
+aside .sidebar {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  height: 80vh;
+  position: relative;
+}
+
+/* Ítems del menú igual que el dashboard */
+aside .sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 3.5rem;
+  padding-left: 2rem;
+  color: var(--color-info-dark);
+  text-decoration: none;
+  position: relative;
+  transition: all 300ms ease;
+}
+
+/* Ícono */
+aside .sidebar a span {
+  font-size: 1.6rem;
+}
+
+/* Último item abajo */
+aside .sidebar a:last-child {
+  position: absolute;
+  bottom: 2rem;
+  width: 100%;
+}
+
+/* Activo como dashboard */
+aside .sidebar a.active {
+  background: var(--color-light);
+  color: var(--color-primary);
+  margin-left: 0;
+}
+
+/* Barra morada en el activo */
+aside .sidebar a.active::before {
+  content: "";
+  width: 6px;
+  height: 100%;
+  background: var(--color-primary);
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* Hover igual al dashboard */
+aside .sidebar a:hover {
+  color: var(--color-primary);
+  margin-left: 0.5rem;
+}
+
+/* ======= CONTENIDO PRINCIPAL ======= */
+main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  color: var(--color-text);
+}
+
+/* ======= BOTÓN NUEVO ======= */
+.btn-nuevo {
+  display: inline-block;
+  background-color: var(--color-btn-blue);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  transition: 0.3s;
+}
+
+.btn-nuevo:hover {
+  background-color: var(--color-btn-blue-hover);
+    color: #fff;
+
+}
+
+/* ======= TABLAS ======= */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-bottom: 2rem;
+  background-color: var(--color-card);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--color-shadow);
+}
+
+thead {
+  background-color: var(--color-primary);
+  text-align: left;
+}
+
+th, td {
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+th {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+td {
+  color: var(--color-text);
+  border-top: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+tr:hover td {
+  background-color: var(--color-hover);
+}
+
+/* ======= BOTONES DE ACCIÓN ======= */
+.btn-accion {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-accion:hover {
+  background-color: #5a6dfc;
+}
+
+/* Variante roja (para deshabilitar) */
+.btn-accion.rojo {
+  background-color: #ef4444;
+}
+
+.btn-accion.rojo:hover {
+  background-color: #dc2626;
+}
+
+/* ======= BOTONES DE ACCIÓN ======= */
+.btn-accion {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #fff !important;     /* <-- fuerza el blanco */
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn-accion:hover {
+  background-color: #5a6dfc;
+}
+
+/* Variante roja (para deshabilitar) */
+.btn-accion.rojo {
+  background-color: #ef4444;
+}
+
+.btn-accion.rojo:hover {
+  background-color: #dc2626;
+}
+
+/* Variante verde (habilitar) */
+.btn-accion.verde {
+  background-color: #22c55e;
+}
+
+.btn-accion.verde:hover {
+  background-color: #16a34a;
+}
+
+
+/* ======= MENSAJE VACÍO ======= */
+table td[colspan="5"] {
+  text-align: center;
+  color: gray;
+  font-style: italic;
+}
+
+/* ======= RESPONSIVO ======= */
+@media (max-width: 768px) {
+  aside {
+    display: none;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+}
+/* ========== TOGGLER ========== */
+.theme-toggler {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.5rem;
+  color: var(--color-dark);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

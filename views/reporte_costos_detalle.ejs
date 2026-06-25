@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/resources/css/dashboard.css" />
+    <link rel="stylesheet" href="/resources/css/costos_detalle.css" />
+  </head>
+  <body>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+
+    <h1>Detalle de costos - <%= piso %></h1>
+    <a href="/reportes/costos">← Volver al reporte general</a>
+
+    <table border="1" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Equipo</th>
+          <th>Descripción</th>
+          <th>Ubicación</th>
+          <th>Costo</th>
+          <th>Fecha Realizada</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (detalles.length > 0) { %> <% detalles.forEach(d => { %>
+        <tr>
+          <td><%= d.equipo_codigo %> - <%= d.equipo_marca %></td>
+          <td><%= d.descripcion %></td>
+          <td><%= d.equipo_ubicacion %></td>
+          <td>$<%= Number(d.costo).toLocaleString('es-CO') %></td>
+          <td>
+            <%= d.fecha_realizada ?
+            d.fecha_realizada.toISOString().split('T')[0] : '---' %>
+          </td>
+        </tr>
+        <% }) %> <% } else { %>
+        <tr>
+          <td colspan="5">No hay detalles de mantenimiento para este piso.</td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+
+    <script src="/resources/js/script.js"></script>
+  </body>
+</html>

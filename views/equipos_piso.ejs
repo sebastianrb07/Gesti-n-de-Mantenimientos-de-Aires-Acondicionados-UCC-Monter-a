@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/resources/css/equipos_piso.css" />
+    <link rel="stylesheet" href="/resources/css/dashboard.css" />
+  </head>
+  <body>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+    <h1><%= title %></h1>
+    <a href="/pisos">← Volver a Listado de Piso</a>
+
+    <h2><%= piso.nombre %> - <%= piso.descripcion || "Sin descripción" %></h2>
+
+    <% if (equipos && equipos.length > 0) { %>
+    <table border="1" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Código</th>
+          <th>Marca</th>
+          <th>Modelo</th>
+          <th>Capacidad</th>
+          <th>Ubicación</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% equipos.forEach(e => { %>
+        <tr>
+          <td><%= e.codigo %></td>
+          <td><%= e.marca %></td>
+          <td><%= e.modelo %></td>
+          <td><%= e.capacidad %></td>
+          <td><%= e.ubicacion %></td>
+          <td><%= e.estado ? 'Activo' : 'Inactivo' %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } else { %>
+    <p>No hay equipos registrados en este piso.</p>
+    <% } %>
+    <script src="/resources/js/script.js"></script>
+  </body>
+</html>

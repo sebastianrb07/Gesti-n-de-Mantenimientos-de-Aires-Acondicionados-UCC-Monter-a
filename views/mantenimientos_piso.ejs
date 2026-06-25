@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/resources/css/mantenimientos_piso.css" />
+    <link rel="stylesheet" href="/resources/css/dashboard.css" />
+  </head>
+  <body>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+    <h1><%= title %></h1>
+    <a href="/pisos">← Volver a Listado de Pisos</a>
+
+    <% if (mantenimientos.length > 0) { %>
+    <table border="1" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Equipo</th>
+          <th>Ubicación</th>
+          <th>Técnico</th>
+          <th>Fecha Programada</th>
+          <th>Fecha Realizada</th>
+          <th>Descripción</th>
+          <th>Costo</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% mantenimientos.forEach(m => { %>
+        <tr>
+          <td><%= m.tipo %></td>
+          <td><%= m.equipo_codigo %> - <%= m.equipo_marca %></td>
+          <td><%= m.equipo_ubicacion %></td>
+          <td><%= m.tecnico_nombre %></td>
+          <td>
+            <%= m.fecha_programada ? new
+            Date(m.fecha_programada).toLocaleDateString('es-CO') : '-' %>
+          </td>
+          <td>
+            <%= m.fecha_realizada ? new
+            Date(m.fecha_realizada).toLocaleDateString('es-CO') : '-' %>
+          </td>
+          <td><%= m.descripcion %></td>
+          <td>$<%= Number(m.costo).toLocaleString('es-CO') %></td>
+          <td><%= m.estado === 1 ? 'Realizado' : 'Pendiente' %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } else { %>
+    <p>No hay mantenimientos registrados en este piso.</p>
+    <% } %>
+    <script src="/resources/js/script.js"></script>
+  </body>
+</html>

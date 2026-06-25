@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/resources/css/dashboard.css" />
+    <link rel="stylesheet" href="/resources/css/reporte_costos.css" />
+  </head>
+  <body>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+
+    <h1><%= title %></h1>
+    <a href="/reportes" class="btn-volver">← Volver a Reportes</a>
+
+    <table border="1" cellpadding="10">
+      <thead>
+        <tr>
+          <th>Piso</th>
+          <th>Costo Total</th>
+          <th>Más detalles</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (costos.length > 0) { %> <% costos.forEach(c => { %>
+        <tr>
+          <td><%= c.piso_nombre %></td>
+          <td>$<%= Number(c.total_pisos).toLocaleString('es-CO') %></td>
+          <td>
+            <a
+              href="/reportes/costos/detalle/<%= c.id_piso %>"
+              class="btn-detalle"
+            >
+              Ver detalle
+            </a>
+          </td>
+        </tr>
+        <% }) %> <% } else { %>
+        <tr>
+          <td colspan="8">No hay mantenimientos registrados.</td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+    <h2>Gráfico de Costos por Piso</h2>
+    <canvas id="graficoCostos" width="500" height="150"></canvas>
+
+    <script src="/resources/js/script.js"></script>
+
+    <!-- Grafico -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      // Convertir datos desde EJS a JavaScript
+      const nombresPisos = <%- JSON.stringify(costos.map(c => c.piso_nombre)) %>;
+      const totales = <%- JSON.stringify(costos.map(c => c.total_pisos)) %>;
+
+      // Crear gráfico de barras
+      const ctx = document.getElementById("graficoCostos").getContext("2d");
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: nombresPisos,
+          datasets: [{
+            label: "Costo total por piso",
+            data: totales,
+            backgroundColor: "rgba(54, 162, 235, 0.6)",
+            borderColor: "rgba(54, 162, 235, 1)",
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: "Costo Total" }
+            },
+            x: {
+              title: { display: true, text: "Pisos" }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

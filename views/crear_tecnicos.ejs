@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/resources/css/editar_tecnicos.css" />
+    <link rel="stylesheet" href="/resources/css/dashboard.css" />
+  </head>
+  <body>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+    <h1><%= title %></h1>
+    <a href="/tecnicos">← Volver a la lista</a>
+
+    <form action="/tecnicos/crear" method="POST">
+      <label>Nombre:</label>
+      <input type="text" name="nombre" required /><br />
+
+      <label>Télefono:</label>
+      <input type="text" name="telefono" required /><br />
+
+      <label>Disponiblidad:</label>
+      <select name="estado">
+        <option value="1">Activo</option>
+        <option value="0">Inactivo</option></select
+      ><br /><br />
+
+      <label for="contrato">Tipo de contrato:</label>
+      <select name="contrato" id="contrato" required>
+        <option value="Planta">Planta</option>
+        <option value="Contratista">Contratista</option></select
+      ><br /><br />
+
+      <button type="submit">Guardar</button>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <% if (typeof alert !== 'undefined') { %>
+    <script>
+      Swal.fire({
+        title: "<%= alertTitle %>",
+        text: "<%= alertMessage %>",
+        icon: "<%= alertIcon %>",
+        confirmButtonText: "OK",
+        timer: "<%= timer %>",
+      }).then(() => {
+        window.location = "/<%= ruta %>";
+      });
+    </script>
+    <% } %>
+    <script src="/resources/js/script.js"></script>
+  </body>
+</html>

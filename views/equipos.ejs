@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/resources/css/dashboard.css" />
+    <link rel="stylesheet" href="/resources/css/equipos.css" />
+    <link rel="stylesheet" href="/resources/css/mantenimientos.css" />
+  </head>
+  <body>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+    <div class="container">
+      <aside>
+        <div class="close" id="close-btn">
+          <span class="material-symbols-sharp"> close </span>
+        </div>
+
+        <div class="sidebar">
+          <a href="/dashboard">
+            <span class="material-symbols-sharp"> grid_view </span>
+            <h3>Dashboard</h3>
+          </a>
+
+          <a href="/pisos">
+            <span class="material-symbols-sharp"> stairs </span>
+            <h3>Pisos</h3>
+          </a>
+
+          <a href="/equipos" class="active">
+            <span class="material-symbols-sharp"> climate_mini_split </span>
+            <h3>Equipos</h3>
+          </a>
+
+          <a href="/tecnicos">
+            <span class="material-symbols-sharp"> engineering </span>
+            <h3>Técnicos</h3>
+          </a>
+
+          <a href="/mantenimientos">
+            <span class="material-symbols-sharp"> build </span>
+            <h3>Mantenimientos</h3>
+          </a>
+
+          <a href="/reportes">
+            <span class="material-symbols-sharp"> report </span>
+            <h3>Reportes</h3>
+          </a>
+
+          <a href="/logout">
+            <span class="material-symbols-sharp"> logout </span>
+            <h3>Logout</h3>
+          </a>
+        </div>
+      </aside>
+      <main>
+        <header class="header-equipos">
+          <h1><%= title %></h1>
+
+          <div class="filtro-pisos">
+            <label for="selectPiso">Filtrar por piso:</label>
+            <select id="selectPiso" onchange="filtrarPiso(this.value)">
+              <option value="todos">Todos</option>
+              <% Object.keys(pisos).forEach(piso => { %>
+              <option value="<%= piso %>"><%= piso %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div class="acciones">
+            <a href="/equipos/crear" class="btn-crear">+ Nuevo equipo</a>
+          </div>
+        </header>
+        <section class="listado-pisos">
+          <% Object.keys(pisos).forEach(piso => { %>
+          <div class="piso" data-piso="<%= piso %>">
+            <h2><%= piso %></h2>
+
+            <% if (pisos[piso].length === 0) { %>
+            <p class="sin-equipos">No hay aires en este piso.</p>
+            <% } else { %>
+            <!-- === Equipos activos === -->
+            <h3>Equipos Activos</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Marca</th>
+                  <th>Modelo</th>
+                  <th>Capacidad</th>
+                  <th>Ubicación</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% const activos = pisos[piso].filter(e => e.estado === 1); %>
+                <% if (activos.length === 0) { %>
+                <tr>
+                  <td colspan="7">No hay equipos activos en este piso.</td>
+                </tr>
+                <% } else { activos.forEach(equipo => { %>
+                <tr>
+                  <td><%= equipo.codigo %></td>
+                  <td><%= equipo.marca %></td>
+                  <td><%= equipo.modelo %></td>
+                  <td><%= equipo.capacidad %></td>
+                  <td><%= equipo.ubicacion %></td>
+                  <td>Activo</td>
+                  <td>
+                    <a href="/equipos/editar_equipos/<%= equipo.id_equipo %>" class="btn-accion">Editar</a>
+                    <a href="#" class="btn-accion rojo" onclick="confirmarAccion(<%= equipo.id_equipo %>, 'deshabilitar')">Deshabilitar</a>
+                  </td>
+                </tr>
+                <% }) } %>
+              </tbody>
+            </table>
+
+            <!-- === Equipos deshabilitados === -->
+            <h3>Equipos Deshabilitados</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Marca</th>
+                  <th>Modelo</th>
+                  <th>Capacidad</th>
+                  <th>Ubicación</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% const inactivos = pisos[piso].filter(e => e.estado === 0); %>
+                <% if (inactivos.length === 0) { %>
+                <tr>
+                  <td colspan="7">
+                    No hay equipos deshabilitados en este piso.
+                  </td>
+                </tr>
+                <% } else { inactivos.forEach(equipo => { %>
+                <tr>
+                  <td><%= equipo.codigo %></td>
+                  <td><%= equipo.marca %></td>
+                  <td><%= equipo.modelo %></td>
+                  <td><%= equipo.capacidad %></td>
+                  <td><%= equipo.ubicacion %></td>
+                  <td>Inactivo</td>
+                  <td>
+                    <a href="#" class="btn-accion verde" onclick="confirmarAccion(<%= equipo.id_equipo %>, 'habilitar')">Habilitar</a>
+                  </td>
+                </tr>
+                <% }) } %>
+              </tbody>
+            </table>
+            <% } %>
+          </div>
+          <% }) %>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      function confirmarAccion(id_equipo, accion) {
+        const textoAccion =
+          accion === "deshabilitar"
+            ? "deshabilitar este equipo"
+            : "habilitar este equipo";
+        const ruta = `/equipos/${id_equipo}/${accion}`;
+        Swal.fire({
+          title: "¿Estás seguro?",
+          text: `¿Deseas ${textoAccion}?`,
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonText: "Sí, continuar",
+          cancelButtonText: "No, cancelar",
+        }).then((result) => {
+          if (result.isConfirmed) {
+            window.location.href = ruta;
+          }
+        });
+      }
+    </script>
+    <script src="/resources/js/equipos.js"></script>
+    <script src="/resources/js/script.js"></script>
+  </body>
+</html>

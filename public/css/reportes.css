@@ -1,0 +1,456 @@
+:root {
+  --color-primary: #7380ec;
+  --color-white: #ffffff;
+  --color-dark: #111827;
+  --color-background: #f7f8fc;
+  --color-aside: #f0f3ff;
+  --color-table-bg: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.05);
+  --color-text: #111827;
+  --color-link: #3b82f6;
+  --color-link-hover: #1d4ed8;
+  --color-btn-green: #10b981;
+  --color-btn-green-hover: #059669;
+  --color-btn-blue: #7380ec;
+  --color-btn-blue-hover: #5a6dfc;
+  --color-row-hover: #f3f4f6;
+--color-info-dark: #7d8da1;
+--color-light: rgba(132, 139, 200, 0.18);
+}
+
+.dark-theme-variables {
+  --color-background: #181a1e;
+  --color-aside: #202528;
+  --color-table-bg: #2a2f34;
+  --color-white: #202528;
+  --color-dark: #edeffd;
+  --color-text: #f5f5f5;
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-link: #8ba1ff;
+  --color-link-hover: #a9bbff;
+  --color-btn-blue: #5a6dfc;
+  --color-btn-blue-hover: #7380ec;
+  --color-btn-green: #34d399;
+  --color-btn-green-hover: #10b981;
+  --color-row-hover: #32363a;
+}
+
+
+/* ======= ESTRUCTURA GENERAL ======= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+body {
+  width: 100vw;
+  height: 100vh;
+  font-family: poppins, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.container {
+  display: flex;
+  width: 100%;
+}
+
+/* ======= SIDEBAR ======= */
+aside {
+  width: 240px;
+  background: var(--color-white);
+  height: 100vh;
+  padding-top: 1.4rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 2px 0 8px var(--color-border);
+}
+
+aside .sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 86vh;
+  position: relative;
+  margin-top: 2rem;
+}
+
+aside .sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 3.5rem;
+  padding-left: 2rem;
+  color: var(--color-info-dark) !important;
+  text-decoration: none;
+  position: relative;
+  transition: all 300ms ease;
+  background: transparent !important;
+  outline: none !important;
+}
+
+aside .sidebar a span {
+  font-size: 1.6rem;
+  color: var(--color-info-dark) !important;
+}
+
+aside .sidebar a:last-child {
+  position: absolute;
+  bottom: 2rem;
+  width: 100%;
+}
+
+aside .sidebar a.active {
+  background: transparent !important;
+  color: var(--color-info-dark) !important;
+  margin-left: 2rem !important;
+}
+
+aside .sidebar a.active span,
+aside .sidebar a.active h3 {
+  color: var(--color-info-dark) !important;
+}
+
+aside .sidebar a.active::before {
+  content: none !important;
+}
+
+aside .sidebar a:hover {
+  background: transparent !important;
+  margin-left: 2.3rem !important;
+  color: var(--color-primary) !important;
+}
+
+aside .sidebar a:hover span {
+  color: var(--color-info-dark) !important;
+  margin-left: 1rem !important;
+}
+
+/* Quitar highlight azul del navegador */
+aside .sidebar a:focus-visible {
+  outline: none !important;
+  background: transparent !important;
+}
+
+/* ======= CONTENIDO PRINCIPAL ======= */
+main {
+  margin-left: 240px;
+  padding: 2rem;
+  width: calc(100% - 240px);
+}
+
+.header h1 {
+  font-size: 1.6rem;
+  color: var(--color-text);
+}
+
+.btn-nuevo {
+  background-color: var(--color-btn-blue);
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.btn-nuevo:hover {
+  background-color: var(--color-btn-blue-hover);
+}
+
+
+/* ======= FILTROS ======= */
+.filtro-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-white);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 8px var(--color-border);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filtro-container label {
+  font-weight: 500;
+  color: var(--color-text);
+  
+}
+
+.filtro-container select,
+.filtro-container input {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  background-color: var(--color-table-bg);
+  color: var(--color-text);
+  transition: 0.3s;
+}
+
+.filtro-container select:focus,
+.filtro-container input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(115, 128, 236, 0.2);
+}
+
+/* ======= TABLAS ======= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-table-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--color-border);
+}
+
+thead {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+thead th {
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #ffffff;
+  background-color: var(--color-primary);  
+
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: 0.3s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--color-row-hover);
+}
+
+tbody td {
+  padding: 12px;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+/* ======= BOTONES DE ACCIÓN ======= */
+td a {
+  display: inline-block;
+  margin-right: 10px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  transition: 0.3s;
+  text-decoration: none;
+}
+
+/* Editar */
+td a[href*="editar"] {
+  background-color: #7380ec;
+  color: #ffffff;
+}
+td a[href*="editar"]:hover {
+  background-color: #5a6dfc;
+}
+
+/* ======= MENSAJE VACÍO ======= */
+td[colspan] {
+  text-align: center;
+  font-style: italic;
+  color: #6b7280;
+  padding: 1rem;
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+  aside {
+    display: none;
+  }
+
+  main {
+    width: 100%;
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .filtro-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 10px;
+    background: white;
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 6px;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #111827;
+  }
+}
+
+.filtros-container {
+  background-color: var(--color-card);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--color-border);
+  margin-bottom: 2rem;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1.2rem;
+  color: var(--color-text);
+}
+
+.filtros h3 {
+  width: 100%;
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+  color: var(--color-dark);
+}
+
+.filtros label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-dark);
+  margin-bottom: 4px;
+}
+
+.filtros select,
+.filtros input {
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background-color: var(--color-white);
+  color: var(--color-text);
+  transition: 0.3s ease;
+}
+
+.filtros select:focus,
+.filtros input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.filtros button {
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filtros button:hover {
+  background-color: #5a6dfc;
+}
+
+.botones-acciones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-exportar {
+  display: inline-block;
+  background-color: #7380ec;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-exportar:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+
+.btn-excel {
+  background-color: #22c55e;
+}
+
+.btn-excel:hover {
+  background-color: #16a34a;
+}
+
+.btn-pdf {
+  background-color: #ef4444;
+}
+
+.btn-pdf:hover {
+  background-color: #dc2626;
+}
+
+.btn-ver-costos {
+  background-color: #7380ec; /* mismo azul base */
+}
+
+.btn-ver-costos:hover {
+  background-color: #5a6dfc;
+}
+.theme-toggler {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.5rem;
+  color: var(--color-dark);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

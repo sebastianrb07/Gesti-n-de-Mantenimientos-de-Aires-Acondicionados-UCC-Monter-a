@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Fuentes e íconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="/resources/css/dashboard.css" />
+    <link rel="stylesheet" href="/resources/css/tecnicos.css"> 
+    <link rel="stylesheet" href="/resources/css/mantenimientos.css" />
+ 
+</head>
+<body>
+  <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+  <div class="container">
+
+    <aside>
+        <div class="sidebar">
+          <a href="/dashboard">
+            <span class="material-symbols-sharp">grid_view</span>
+            <h3>Dashboard</h3>
+          </a>
+
+          <a href="/pisos">
+            <span class="material-symbols-sharp"> stairs </span>
+            <h3>Pisos</h3>
+          </a>
+
+          <a href="/equipos">
+            <span class="material-symbols-sharp"> climate_mini_split </span>
+            <h3>Equipos</h3>
+          </a>
+
+
+          <a href="/tecnicos">
+            <span class="material-symbols-sharp">engineering</span>
+            <h3>Técnicos</h3>
+          </a>
+
+          <a href="/mantenimientos">
+            <span class="material-symbols-sharp">build</span>
+            <h3>Mantenimientos</h3>
+          </a>
+
+          <a href="/reportes">
+            <span class="material-symbols-sharp">report</span>
+            <h3>Reportes</h3>
+          </a>
+
+          <a href="/logout">
+            <span class="material-symbols-sharp">logout</span>
+            <h3>Logout</h3>
+          </a>
+        </div>
+      </aside>
+
+    <main>
+      <div class="header"> 
+        <h1>Gestión de Técnicos</h1>
+        <a href="/tecnicos/crear" class="btn-nuevo">+ Nuevo técnico</a>
+      </div>
+
+      <h2>Técnicos Activos</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Contrato</th>
+            <th>Disponibilidad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% let hayActivos = false; %>
+          <% tecnicos.forEach(tecnico => { %>
+            <% if (tecnico.disponibilidad) { hayActivos = true; %>
+              <tr>
+                <td><%= tecnico.nombre %></td>
+                <td><%= tecnico.telefono %></td>
+                <td><%= tecnico.contrato %></td>
+                <td>Disponible</td>
+                <td>
+                  <a href="/tecnicos/editar_tecnicos/<%= tecnico.id %>" class="btn-accion">Editar</a>
+                  <a href="#" class="btn-accion rojo" onclick="confirmarAccion(<%= tecnico.id %>, 'deshabilitar')">Deshabilitar</a>
+                </td>
+              </tr>
+            <% } %>
+          <% }) %>
+          <% if (!hayActivos) { %>
+            <tr><td colspan="5">No hay técnicos activos.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+      <h2>Técnicos Inactivos</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Contrato</th>
+            <th>Disponibilidad</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% let hayInactivos = false; %>
+          <% tecnicos.forEach(tecnico => { %>
+            <% if (!tecnico.disponibilidad) { hayInactivos = true; %>
+              <tr>
+                <td><%= tecnico.nombre %></td>
+                <td><%= tecnico.telefono %></td>
+                <td><%= tecnico.contrato %></td>
+                <td>No disponible</td>
+                <td>
+                  <a href="#" class="btn-accion verde" onclick="confirmarAccion(<%= tecnico.id %>, 'habilitar')">Habilitar</a>
+                </td>
+              </tr>
+            <% } %>
+          <% }) %>
+          <% if (!hayInactivos) { %>
+            <tr><td colspan="5">No hay técnicos inactivos.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    function confirmarAccion(id, accion) {
+      const textoAccion = accion === "deshabilitar"
+        ? "deshabilitar este técnico"
+        : "habilitar este técnico";
+      const ruta = `/tecnicos/${id}/${accion}`;
+
+      Swal.fire({
+        title: "¿Estás seguro?",
+        text: `¿Deseas ${textoAccion}?`,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Sí, continuar",
+        cancelButtonText: "No, cancelar"
+      }).then((result) => {
+        if (result.isConfirmed) window.location.href = ruta;
+      });
+    }
+  </script>
+  <script src="/resources/js/script.js"></script>
+</body>
+
+</html>

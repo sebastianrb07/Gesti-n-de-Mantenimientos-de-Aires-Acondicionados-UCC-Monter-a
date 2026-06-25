@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #7380ec;
+  --color-white: #ffffff;
+  --color-dark: #111827;
+  --color-background: #f7f8fc;
+  --color-table-bg: #ffffff;
+  --color-border: rgba(0, 0, 0, 0.05);
+  --color-text: #111827;
+  --color-row-hover: #f3f4f6;
+    --chart-bar-bg: rgba(54, 162, 235, 0.6);
+  --chart-bar-border: rgba(54, 162, 235, 1);
+  --chart-text: #111827;
+}
+
+/* =====================MODO OSCURO===================== */
+.dark-theme-variables {
+  --color-background: #181a1e;
+  --color-white: #202528;
+  --color-dark: #edeffd;
+  --color-table-bg: #2a2f34;
+  --color-border: rgba(255, 255, 255, 0.05);
+  --color-text: #f5f5f5;
+  --color-row-hover: #32363a;
+  --chart-bar-bg: rgba(115, 128, 236, 0.6);
+  --chart-bar-border: rgba(115, 128, 236, 1);
+  --chart-text: #f5f5f5;
+}
+
+/* ========== BASE ==============*/
+body {
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem;
+  font-family: "Poppins", sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+/* ===================== TÍTULOS ===================== */
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: var(--color-dark);
+}
+
+h2 {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  color: var(--color-dark);
+}
+
+/* ===================== BOTÓN VOLVER ===================== */
+a[href="/reportes"] {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+  margin-bottom: 1.5rem;
+}
+
+a[href="/reportes"]:hover {
+  background-color: #5a6dfc;
+}
+
+/* ===================== TABLA ===================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background-color: var(--color-table-bg);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px var(--color-border);
+}
+
+thead {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+thead th {
+  padding: 12px;
+  font-weight: 600;
+  text-align: center;
+  color: #ffffff;
+  background-color: var(--color-primary);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: .3s;
+}
+
+tbody tr:hover {
+  background: var(--color-row-hover);
+}
+
+tbody td {
+  padding: 12px;
+  font-size: 0.95rem;
+}
+
+/* ===================== BOTÓN "VER DETALLE" ===================== */
+.btn-detalle {
+  display: inline-block;
+  background: var(--color-btn-blue, var(--color-primary));
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-detalle:hover {
+  background: var(--color-btn-blue-hover, #5a6dfc);
+}
+
+/* ===================== CHART ===================== */
+canvas {
+  margin-top: 1rem;
+  background: var(--color-table-bg);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px var(--color-border);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    padding: 10px;
+    background: var(--color-table-bg);
+  }
+
+  td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 6px;
+  }
+
+  td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--color-dark);
+  }
+}
+
+/* ====================== TOGGLER MODO OSCURO ====================== */
+.theme-toggler {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

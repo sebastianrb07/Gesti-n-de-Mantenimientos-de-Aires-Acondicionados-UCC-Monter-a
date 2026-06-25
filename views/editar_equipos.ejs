@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/resources/css/dashboard.css">
+    <link rel="stylesheet" href="/resources/css/crear_equipos.css">
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+    <a href="/equipos">← Volver a la lista</a>
+    <form action="/equipos/<%= equipo.id_equipo %>/actualizar" method="POST">
+      <label>Código:</label>
+      <input type="text" name="codigo" value="<%= equipo.codigo %>" required /><br />
+
+      <label>Marca:</label>
+      <input type="text" name="marca" value="<%= equipo.marca %>" required /><br />
+
+      <label>Modelo:</label>
+      <input type="text" name="modelo" value="<%= equipo.modelo %>" required /><br />
+
+      <label>Capacidad (BTU):</label>
+      <input type="number" name="capacidad" value="<%= equipo.capacidad %>" required /><br />
+
+      <label>Ubicación:</label>
+      <input type="text" name="ubicacion" value="<%= equipo.ubicacion %>" required /><br />
+
+      <label>Estado:</label>
+      <select name="estado" required>
+        <option value="1" <%= equipo.estado == 1 ? "selected" : "" %>>Activo</option>
+        <option value="0" <%= equipo.estado == 0 ? "selected" : "" %>>Inactivo</option>
+      </select><br />
+
+      <label>Piso:</label>
+      <select name="id_piso" required>
+        <% if (pisos && pisos.length > 0) { %>
+          <% pisos.forEach(p => { %>
+            <option value="<%= p.id_piso %>" <%= p.id_piso == equipo.id_piso ? "selected" : "" %>>
+              <%= p.nombre %>
+            </option>
+          <% }) %>
+        <% } else { %>
+          <option disabled selected>No hay pisos disponibles</option>
+        <% } %>
+      </select><br /><br />
+
+      <button type="submit">Actualizar</button>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <% if (typeof alert !== 'undefined') { %>
+      <script>
+        Swal.fire({
+          title: "<%= alertTitle %>",
+          text: "<%= alertMessage %>",
+          icon: "<%= alertIcon %>",
+          confirmButtonText: "Ok",
+          timer: "<%= timer %>",
+        }).then(() => {
+          window.location = "/<%= ruta %>";
+        });
+      </script>
+    <% } %>
+  <script src="/resources/js/script.js"></script>
+  </body>
+</html>

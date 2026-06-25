@@ -1,0 +1,202 @@
+/* =========================================================
+   VARIABLES GENERALES
+   (se integran con las de dashboard.css automáticamente)
+   ========================================================= */
+:root {
+  --fondo-claro: #f5f7fa;
+  --fondo-oscuro: #181a1e;
+
+  --card-claro: #ffffff;
+  --card-oscuro: #202528;
+
+  --texto-claro: #111;
+  --texto-oscuro: #f5f5f5;
+
+  --borde-claro: #ccc;
+  --borde-oscuro: rgba(255,255,255,0.15);
+
+  --input-claro: #fafafa;
+  --input-oscuro: #2b2f36;
+
+  --btn: #7380ec;
+  --btn-hover: #858fe6;
+}
+
+/* ====================================ESTILOS DEL BODY============================================== */
+body {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: var(--fondo-claro);
+  font-family: poppins, sans-serif;
+  margin: 0;
+  padding: 0;
+  transition: background 0.3s ease;
+}
+
+/* MODO OSCURO */
+body.dark-theme-variables {
+  background-color: var(--fondo-oscuro);
+}
+
+/* ================================TITULO====================================== */
+h1 {
+  text-align: center;
+  margin-top: 25px;
+  font-weight: 700;
+  color: var(--texto-claro);
+  transition: color 0.3s ease;
+}
+
+body.dark-theme-variables h1 {
+  color: var(--texto-oscuro);
+}
+
+/* ========================BOTÓN VOLVER=========================================== */
+a[href="/mantenimientos"] {
+  display: inline-block;
+  margin-left: 20px;
+  margin-top: 15px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--btn);
+  color: #fff;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+a[href="/mantenimientos"]:hover {
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+}
+
+/* ====================FORMULARIO============================================ */
+form {
+  background: var(--card-claro);
+  max-width: 650px;
+  margin: 30px auto 60px;
+  padding: 30px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 0.4s ease;
+}
+
+/* MODO OSCURO */
+body.dark-theme-variables form {
+  background: var(--card-oscuro);
+  box-shadow: 0 4px 15px rgba(255,255,255,0.05);
+}
+
+/* Animación suave */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================LABELS========================================== */
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: var(--texto-claro);
+  transition: color 0.3s ease;
+}
+
+body.dark-theme-variables label {
+  color: var(--texto-oscuro);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid var(--borde-claro);
+  font-size: 15px;
+  background: var(--input-claro);
+  transition: all 0.2s ease;
+  color: var(--texto-claro);
+}
+
+/* MODO OSCURO */
+body.dark-theme-variables input,
+body.dark-theme-variables textarea,
+body.dark-theme-variables select {
+  background: var(--input-oscuro);
+  border-color: var(--borde-oscuro);
+  color: var(--texto-oscuro);
+}
+
+/* efecto al enfocar */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--btn);
+  outline: none;
+  background: #fff;
+}
+
+body.dark-theme-variables input:focus,
+body.dark-theme-variables textarea:focus,
+body.dark-theme-variables select:focus {
+  background: #262a31;
+}
+
+/* ==================BOTÓN GUARDAR======================================== */
+button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: var(--btn);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button[type="submit"]:hover {
+  background: var(--btn-hover);
+  transform: translateY(-2px);
+}
+
+/* ==============RESPONSIVE============================================== */
+@media (max-width: 768px) {
+  form {
+    margin: 20px;
+    padding: 25px;
+  }
+}
+
+/* ====================== TOGGLER MODO OSCURO ====================== */
+.theme-toggler {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

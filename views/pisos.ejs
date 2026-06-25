@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="/resources/css/dashboard.css" />
+    <link rel="stylesheet" href="/resources/css/pisos.css" />
+    <link rel="stylesheet" href="/resources/css/mantenimientos.css" />
+  </head>
+
+  <body>
+    <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+    <div class="container">
+      <!-- ===== SIDEBAR ===== -->
+      <aside>
+        <div class="sidebar">
+          <a href="/dashboard">
+            <span class="material-symbols-sharp">grid_view</span>
+            <h3>Dashboard</h3>
+          </a>
+
+          <a href="/pisos">
+            <span class="material-symbols-sharp"> stairs </span>
+            <h3>Pisos</h3>
+          </a>
+
+          <a href="/equipos">
+            <span class="material-symbols-sharp"> climate_mini_split </span>
+            <h3>Equipos</h3>
+          </a>
+
+          <a href="/tecnicos">
+            <span class="material-symbols-sharp">engineering</span>
+            <h3>Técnicos</h3>
+          </a>
+
+          <a href="/mantenimientos">
+            <span class="material-symbols-sharp">build</span>
+            <h3>Mantenimientos</h3>
+          </a>
+
+          <a href="/reportes">
+            <span class="material-symbols-sharp">report</span>
+            <h3>Reportes</h3>
+          </a>
+
+          <a href="/logout">
+            <span class="material-symbols-sharp">logout</span>
+            <h3>Logout</h3>
+          </a>
+        </div>
+      </aside>
+
+      <!-- ===== CONTENIDO PRINCIPAL ===== -->
+      <main>
+        <div class="header">
+          <h1>Listado de Pisos</h1>
+        </div>
+
+        <% if (pisos && pisos.length > 0) { %>
+        <div class="pisos-grid">
+          <% pisos.forEach(piso => { %>
+          <div class="piso-card">
+            <h2><%= piso.nombre %></h2>
+            <p><%= piso.descripcion || "Sin descripción disponible" %></p>
+
+            <div class="acciones">
+              <a href="/equipos/piso/<%= piso.id_piso %>" class="btn-primario">
+                Ver Equipos
+              </a>
+              <a
+                href="/mantenimientos/piso/<%= piso.id_piso %>"
+                class="btn-secundario"
+              >
+                Ver Mantenimientos
+              </a>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+        <% } else { %>
+        <p class="no-pisos">No hay pisos registrados en el sistema.</p>
+        <% } %>
+      </main>
+    </div>
+    <script src="/resources/js/script.js"></script>
+  </body>
+</html>

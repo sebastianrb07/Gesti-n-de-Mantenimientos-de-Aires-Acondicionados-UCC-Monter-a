@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #f5f7fa;
+  --color-card: #ffffff;
+  --color-text: #000000;
+  --color-text-secondary: #444;
+  --color-border: #ccc;
+  --color-primary: #7380ec;
+  --color-primary-hover: #858fe6;
+  --color-input-bg: #fafafa;
+}
+
+/* MODO OSCURO */
+body.dark-theme-variables {
+  --color-bg: #181a1e;
+  --color-card: #202528;
+  --color-text: #f5f5f5;
+  --color-text-secondary: #dcdcdc;
+  --color-border: rgba(255,255,255,0.1);
+  --color-input-bg: #2a2f36;
+}
+
+/* ===============ESTILOS GENERALES====================== */
+body {
+  font-family: poppins, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1 {
+  text-align: center;
+  color: var(--color-text);
+  margin-top: 30px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  animation: fadeIn 0.6s ease forwards;
+  
+}
+
+a {
+  display: inline-block;
+  background-color: var(--color-primary);
+  color: #fff !important;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 500;
+  margin: 1rem auto 2rem auto;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+a:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* ===================FORMULARIO======================== */
+form {
+  background: var(--color-card);
+  max-width: 650px;
+  margin: 10px auto;
+  padding: 35px 40px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border: 1px solid var(--color-border);
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeSlide 0.5s ease forwards 0.15s;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+
+  background-color: var(--color-input-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: inherit;
+
+  transition: 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-primary);
+  background-color: var(--color-card);
+  outline: none;
+}
+
+button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: 12px;
+
+  background-color: var(--color-primary);
+  color: white;
+  font-weight: 600;
+
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+
+  font-size: 16px;
+
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+@media (max-width: 768px) {
+  form {
+    padding: 25px;
+    margin: 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  a {
+    margin-left: 20px;
+  }
+}
+
+/* ====================== TOGGLER MODO OSCURO ====================== */
+.theme-toggler {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  gap: 0.3rem;
+  background: var(--color-table-bg);
+  border-radius: 2rem;
+  box-shadow: 0 0.5rem 1rem var(--color-border);
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  z-index: 1000;
+}
+
+.theme-toggler span {
+  font-size: 1.5rem;
+  color: var(--color-text);
+  opacity: 0.6;
+  transition: 0.3s;
+}
+
+.theme-toggler span.active {
+  opacity: 1;
+  color: var(--color-primary);
+}

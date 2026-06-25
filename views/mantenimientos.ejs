@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+  href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap"
+  rel="stylesheet"
+/>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp"
+      rel="stylesheet"
+    />
+     <link rel="stylesheet" href="/resources/css/dashboard.css" />
+    <link rel="stylesheet" href="/resources/css/mantenimientos.css">
+    <link rel="stylesheet" href="/resources/css/tecnicos.css">
+  </head>
+
+  <body>
+        <div class="theme-toggler">
+      <span class="material-symbols-sharp active"> light_mode </span>
+      <span class="material-symbols-sharp"> dark_mode </span>
+    </div>
+     <div class="container">
+
+
+      <!-- ===== SIDEBAR ===== -->
+      <aside>
+        <div class="sidebar">
+          <a href="/dashboard">
+            <span class="material-symbols-sharp">grid_view</span>
+            <h3>Dashboard</h3>
+          </a>
+
+         <a href="/pisos">
+            <span class="material-symbols-sharp"> stairs </span>
+            <h3>Pisos</h3>
+          </a>
+
+          <a href="/equipos">
+            <span class="material-symbols-sharp"> climate_mini_split </span>
+            <h3>Equipos</h3>
+          </a>
+
+
+          <a href="/tecnicos">
+            <span class="material-symbols-sharp">engineering</span>
+            <h3>Técnicos</h3>
+          </a>
+
+          <a href="/mantenimientos">
+            <span class="material-symbols-sharp">build</span>
+            <h3>Mantenimientos</h3>
+          </a>
+
+          <a href="/reportes">
+            <span class="material-symbols-sharp">report</span>
+            <h3>Reportes</h3>
+          </a>
+
+          <a href="/logout">
+            <span class="material-symbols-sharp">logout</span>
+            <h3>Logout</h3>
+          </a>
+        </div>
+      </aside>
+      <!-- ===== CONTENIDO PRINCIPAL ===== -->
+      <main>
+      <h1><%= title %></h1>
+      
+      <a href="/mantenimientos/crear">+ Nuevo mantenimiento</a>
+
+      <!-- MANTENIMIENTOS PENDIENTES -->
+      <h2>Mantenimientos Pendientes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Equipo</th>
+            <th>Ubicación</th>
+            <th>Técnico</th>
+            <th>Fecha Programada</th>
+            <th>Descripción</th>
+            <th>Costo</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% let hayPendientes = false; %>
+          <% mantenimientos.forEach(m => { %>
+            <% if (m.estado === 0) { hayPendientes = true; %>
+              <tr>
+                <td><%= m.tipo %></td>
+                <td><%= m.equipo_codigo %> - <%= m.equipo_marca %></td>
+                <td><%= m.equipo_ubicacion %></td>
+                <td><%= m.tecnico_nombre %></td>
+                <td style="text-align: center;"><%= m.fecha_programada ? m.fecha_programada.toISOString().slice(0,10) : '-' %></td>
+                <td><%= m.descripcion %></td>
+                <td>$<%= Number(m.costo).toLocaleString('es-CO') %></td>
+                <td>
+                  <a href="/mantenimientos/<%= m.id_mantenimiento %>/editar">Editar</a>
+                  <a href="#" onclick="confirmarRealizado(<%= m.id_mantenimiento %>)">Marcar como Realizado</a>
+                </td>
+              </tr>
+            <% } %>
+          <% }) %>
+          <% if (!hayPendientes) { %>
+            <tr><td colspan="8">No hay mantenimientos pendientes.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+
+      <!-- MANTENIMIENTOS REALIZADOS -->
+      <h2>Mantenimientos Realizados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Equipo</th>
+            <th>Ubicación</th>
+            <th>Técnico</th>
+            <th>Fecha Programada</th>
+            <th>Fecha Realizada</th>
+            <th>Descripción</th>
+            <th>Costo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% let hayRealizados = false; %>
+          <% mantenimientos.forEach(m => { %>
+            <% if (m.estado === 1) { hayRealizados = true; %>
+              <tr>
+                <td><%= m.tipo %></td>
+                <td><%= m.equipo_codigo %> - <%= m.equipo_marca %></td>
+                <td><%= m.equipo_ubicacion %></td>
+                <td><%= m.tecnico_nombre %></td>
+                <td style="text-align: center;"><%= m.fecha_programada ? m.fecha_programada.toISOString().slice(0,10) : '-' %></td>
+                <td><%= m.fecha_realizada ? new Date(m.fecha_realizada).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' }) : '-' %></td>
+                <td><%= m.descripcion %></td>
+                <td>$<%= Number(m.costo).toLocaleString('es-CO') %></td>
+                
+              </tr>
+            <% } %>
+          <% }) %>
+          <% if (!hayRealizados) { %>
+            <tr><td colspan="9">No hay mantenimientos realizados.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </main>
+  </div>
+      </tbody>
+    </table>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      function confirmarRealizado(id_mantenimiento) {
+        const swalWithBootstrapButtons = Swal.mixin({
+          customClass: {
+            confirmButton: "btn btn-success",
+            cancelButton: "btn btn-danger",
+          },
+          buttonsStyling: false,
+        });
+
+        swalWithBootstrapButtons
+          .fire({
+            title: "¿Marcar como realizado?",
+            html: `
+        <p>Por favor selecciona la fecha de realización:</p>
+        <input type="datetime-local" id="fechaRealizada" class="swal2-input" required>
+      `,
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonText: "Sí, guardar",
+            cancelButtonText: "Cancelar",
+            reverseButtons: true,
+            preConfirm: () => {
+              const fecha = document.getElementById("fechaRealizada").value;
+              if (!fecha) {
+                Swal.showValidationMessage("Debes ingresar una fecha válida");
+                return false;
+              }
+              return fecha;
+            },
+          })
+          .then((result) => {
+            if (result.isConfirmed) {
+              const fecha = encodeURIComponent(result.value);
+              fetch(
+                `/mantenimientos/${id_mantenimiento}/realizar?fecha=${fecha}`
+              ).then((res) => {
+                if (res.ok) {
+                  swalWithBootstrapButtons
+                    .fire({
+                      title: "¡Completado!",
+                      text: "El mantenimiento realizado correctamente.",
+                      icon: "success",
+                    })
+                    .then(() => window.location.reload());
+                } else {
+                  swalWithBootstrapButtons.fire({
+                    title: "Error",
+                    text: "Ocurrió un problema al actualizar.",
+                    icon: "error",
+                  });
+                }
+              });
+            } else if (result.dismiss === Swal.DismissReason.cancel) {
+              swalWithBootstrapButtons.fire({
+                title: "Acción cancelada",
+                text: "No se realizaron cambios.",
+                icon: "info",
+              });
+            }
+          });
+      }
+    </script>
+    <script src="/resources/js/script.js"></script>
+
+  </body>
+</html>
